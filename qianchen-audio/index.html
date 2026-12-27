@@ -1646,6 +1646,7 @@ async function checkNewbie(phone, force) {
   S.newbie = { phone: p, state: 'checking', count: 0 };
   try {
     const rows = await DB.queryOrders('', p);
+    // 只统计有效订单：被驳回的单不算「已用过新客优惠」，客户改正后可继续享首单
     const valid = (rows || []).filter(o => o && o.status !== 'rejected');
     const n = valid.length;
     S.newbie = { phone: p, state: n > 0 ? 'returning' : 'new', count: n };
@@ -1866,7 +1867,7 @@ function renderCoupons() {
   if (!box) return;
   const note = $('#couponNote');
   if (note) {
-    if (isReturning() && newbieHiddenCount()) note.innerHTML = `<span style="color:var(--warn)">新客立减仅限首单</span>：手机号 ${esc(S.newbie.phone)} 已有 ${S.newbie.count} 笔下单记录，本单自动隐藏新客优惠。`;
+    if (isReturning() && newbieHiddenCount()) note.innerHTML = `<span style="color:var(--warn)">新客立减仅限首单</span>：手机号 ${esc(S.newbie.phone)} 已有 ${S.newbie.count} 笔有效下单记录（驳回单不计），本单自动隐藏新客优惠。`;
     else if (S.newbie && S.newbie.state === 'new') note.innerHTML = `<span style="color:var(--ok)">新客首单</span>：本单可使用新客立减优惠。`;
     else if (S.newbie && S.newbie.state === 'checking') note.textContent = '正在核对该手机号是否首单…';
     else note.innerHTML = '';
