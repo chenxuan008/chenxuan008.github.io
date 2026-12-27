@@ -1,0 +1,55 @@
+name: publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 取源页面（旧仓库）
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/chenxuan008/hzy655.github.io/main/index.html" -o index.html
+          wc -c index.html
+      - name: 应用补丁
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          a_old = """    const rows = await DB.queryOrders('', p);
+              const n = (rows || []).length;
+              S.newbie = { phone: p, state: n > 0 ? 'returning' : 'new', count: n };"""
+          a_new = """    const rows = await DB.queryOrders('', p);
+              const valid = (rows || []).filter(o => o && o.status !== 'rejected');
+              const n = valid.length;
+              S.newbie = { phone: p, state: n > 0 ? 'returning' : 'new', count: n };"""
+          if a_old in s:
+              s = s.replace(a_old, a_new)
+          b_old = '<b>「仅新客首单」</b>勾选后：用户填的手机号在系统里没有任何历史订单时才会出现；一旦下过单（含待审核、已驳回），该优惠自动隐藏，前台不再展示，也不能再用优惠码套用。'
+          b_new = '<b>「仅新客首单」</b>勾选后：用户填的手机号在系统里没有任何有效订单时才会出现；下过单（待审核 / 已付款 / 制作中 / 已交付）后该优惠自动隐藏，前台不再展示，也不能再用优惠码套用。<b>被驳回的订单不计入</b>，客户按驳回原因整改后重新提交仍算首单。'
+          if b_old in s:
+              s = s.replace(b_old, b_new)
+          p.write_text(s, encoding='utf-8')
+          Path('qianchen-audio').mkdir(exist_ok=True)
+          Path('qianchen-audio/index.html').write_text(s, encoding='utf-8')
+          print('patched', 'rejected' in s, len(s))
+          PY
+      - name: 提交
+        run: |
+          git config user.name "qianchen-deploy"
+          git config user.email "deploy@users.noreply.github.com"
+          git add index.html qianchen-audio/index.html
+          git diff --cached --quiet || git commit -m "sync: 同步下单页（新客首单排除驳回）"
+          git push || true
