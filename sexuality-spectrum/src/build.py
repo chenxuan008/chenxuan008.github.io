@@ -2,11 +2,11 @@
 # -*- coding: utf-8 -*-
 """用 Python 生成「性取向光谱测试」网页。
 
-    python build.py            # 生成 dist/index.html
-    python build.py out.html   # 指定输出路径
+    python build.py            # 生成 dist/index.html 与 dist/quiz-data.js
+    python build.py out.html   # 指定输出路径（题库文件写在同目录）
 
 页面里的题库、权重、结果文案全部来自 quiz_core.py，
-脚本只负责把它们塞进 HTML 模板，并写好样式与交互。
+脚本只负责把它们写成独立的 quiz-data.js，并注入 HTML 模板、样式与交互。
 """
 
 import json
@@ -141,9 +141,23 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:"+";color:var(--faint);font-size:18px;font-weight:400;transition:transform .25s}
 details[open] summary:after{content:"-"}
 details .body{padding:0 0 16px;font-size:13.5px;color:var(--muted);line-height:1.8}
-footer{position:relative;z-index:2;max-width:820px;margin:0 auto;padding:0 clamp(16px,4vw,28px) 52px;text-align:center;
-font-size:11.5px;color:rgba(244,240,255,.3);line-height:1.9}
-footer b{color:rgba(244,240,255,.5);font-weight:500}
+footer{position:relative;z-index:2;max-width:820px;margin:0 auto;padding:0 clamp(16px,4vw,28px) 52px}
+.gh-card{display:block;text-decoration:none;color:inherit;background:rgba(255,255,255,.05);border:1px solid var(--line);
+border-radius:20px;padding:16px;transition:border-color .25s,background .25s,transform .25s cubic-bezier(.22,1,.36,1)}
+.gh-card:hover{border-color:rgba(183,156,255,.45);background:rgba(255,255,255,.07);transform:translateY(-2px)}
+.gh-top{display:flex;align-items:center;gap:14px}
+.gh-logo{width:46px;height:46px;flex:0 0 46px;border-radius:13px;background:#fff;display:grid;place-items:center}
+.gh-logo svg{width:27px;height:27px;fill:#0b0714}
+.gh-meta{min-width:0}
+.gh-name{display:block;font-size:15px;font-weight:600;margin:0;color:var(--ink)}
+.gh-path{display:block;font-size:11.5px;color:var(--faint);margin:3px 0 0;word-break:break-all;letter-spacing:.01em}
+.gh-btn{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;padding:12px;border-radius:12px;
+border:1px solid rgba(127,212,193,.42);background:rgba(127,212,193,.08);color:#a8e6da;font-size:14px;font-weight:600;transition:.25s}
+.gh-btn i{font-style:normal}
+.gh-card:hover .gh-btn{background:rgba(127,212,193,.16);border-color:rgba(127,212,193,.7)}
+.foot-lines{margin:22px 0 0;text-align:center;font-size:11.5px;line-height:2;color:rgba(244,240,255,.4)}
+.foot-lines a{color:rgba(244,240,255,.62);text-decoration:underline;text-underline-offset:3px}
+.foot-lines .warn{display:block;margin-top:10px;font-size:12px;letter-spacing:.04em;color:rgba(255,212,138,.72)}
 .toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);background:rgba(20,12,32,.92);
 border:1px solid rgba(255,255,255,.16);color:var(--ink);font-size:13px;padding:11px 20px;border-radius:100px;
 opacity:0;pointer-events:none;transition:.3s;z-index:99;backdrop-filter:blur(10px)}
@@ -349,9 +363,18 @@ def quiz_payload():
     }
 
 
+DATA_FILE = "quiz-data.js"
+
+
+def data_js():
+    """题库单独成文件，页面用 <script src="quiz-data.js"> 加载，改题时只需换这一个文件。"""
+    body = json.dumps(quiz_payload(), ensure_ascii=False, separators=(",", ":"))
+    return ("/* 由 src/build.py 从 src/quiz_core.py 生成，请勿手改 */\n"
+            "window.__QUIZ__ = " + body + ";\n")
+
+
 def render():
-    data = json.dumps(quiz_payload(), ensure_ascii=False, indent=None, separators=(",", ":"))
-    html = TEMPLATE.replace("/*__CSS__*/", CSS).replace("__QUIZ_DATA__", data).replace("/*__JS__*/", APP_JS)
+    html = TEMPLATE.replace("/*__CSS__*/", CSS).replace("/*__JS__*/", APP_JS)
     html = html.replace("__QCOUNT__", str(len(QUESTIONS)))
     return html
 
@@ -454,14 +477,27 @@ TEMPLATE = """<!DOCTYPE html>
 </main>
 
 <footer>
-  <b>性取向光谱测试</b> · 仅供娱乐与自我探索，不构成任何诊断或建议<br>
-  所有作答只在你的浏览器内存中计算，不上传、不记录、不留痕 · 关闭页面即清空<br>
-  如果你正因为性取向感到压力，和信任的人聊聊，或寻找专业的心理支持，会比任何测试都更有用。
+  <a class="gh-card" href="https://github.com/chenxuan008/chenxuan008.github.io/tree/main/sexuality-spectrum" target="_blank" rel="noopener" aria-label="在 GitHub 打开本项目">
+    <span class="gh-top">
+      <span class="gh-logo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></span>
+      <span class="gh-meta">
+        <span class="gh-name">GitHub 项目仓库</span>
+        <span class="gh-path">github.com/chenxuan008/chenxuan008.github.io/sexuality-spectrum</span>
+      </span>
+    </span>
+    <span class="gh-btn">打开项目 <i>↗</i></span>
+  </a>
+  <div class="foot-lines">
+    © 2026 性取向光谱测试 · 仅供娱乐与自我探索，不构成任何诊断<br>
+    本站由 <a href="https://chenxuan008.github.io/" target="_blank" rel="noopener">chenxuan008.github.io</a> 托管<br>
+    如有问题联系宸轩：bhu890000984456
+    <span class="warn">以上信息仅供娱乐，切勿当真</span>
+  </div>
 </footer>
 
 <div class="toast" id="toast">已复制</div>
 
-<script>window.__QUIZ__ = __QUIZ_DATA__;</script>
+<script src="quiz-data.js"></script>
 <script>/*__JS__*/</script>
 </body>
 </html>
@@ -472,7 +508,10 @@ def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "dist" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(render(), encoding="utf-8")
+    data_path = out.parent / DATA_FILE
+    data_path.write_text(data_js(), encoding="utf-8")
     print(f"已生成 {out} （{len(QUESTIONS)} 题，{out.stat().st_size / 1024:.1f} KB）")
+    print(f"已生成 {data_path} （{data_path.stat().st_size / 1024:.1f} KB）")
 
 
 if __name__ == "__main__":

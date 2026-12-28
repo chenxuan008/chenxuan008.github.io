@@ -5,14 +5,20 @@
 
 在线体验：https://chenxuan008.github.io/sexuality-spectrum/
 
+页面底部挂有 GitHub 项目入口（点击 Octocat 图标或「打开项目」直达本目录源码），
+并附站点二维码 `二维码.png`（由 `src/qrcode_card.py` 生成，可重新跑一次换新码）。
+
 ## 目录结构
 
 ```
 sexuality-spectrum/
 ├── index.html          # 由 build.py 生成，GitHub Pages 的入口（请勿手改）
+├── quiz-data.js        # 由 build.py 从 quiz_core.py 生成的题库数据（请勿手改）
+├── 二维码.png          # 站点二维码，扫码直达在线页面
 ├── src/
 │   ├── quiz_core.py    # 唯一数据源：18 道题、五维权重、结果文案、计分函数
-│   ├── build.py        # 生成 index.html（HTML 模板 + CSS + 交互脚本都在这里）
+│   ├── build.py        # 生成 index.html + quiz-data.js（CSS、交互、页脚入口都在这里）
+│   ├── qrcode_card.py  # 生成二维码图片（需要 pip install qrcode pillow）
 │   └── cli.py          # 终端版，在命令行里做完 18 题
 └── README.md
 ```
@@ -21,9 +27,11 @@ sexuality-spectrum/
 
 ```bash
 cd src
-python build.py            # 生成 dist/index.html（约 37 KB）
+python build.py            # 生成 dist/index.html（约 28 KB）与 dist/quiz-data.js（约 12 KB）
 python -m http.server 8000 # 打开 http://localhost:8000/dist/index.html
 ```
+
+页面通过 `<script src="quiz-data.js">` 读取题库，所以 index.html 必须和 quiz-data.js 放在同一目录。
 
 终端版不需要任何依赖：
 
@@ -47,9 +55,12 @@ python cli.py
 ## 改内容
 
 - 改题目 / 选项 / 权重 / 结果文案：只改 `src/quiz_core.py`，重新 `python build.py`。
-- 改配色、版式、交互：改 `src/build.py` 里的 `CSS` / `APP_JS` / `TEMPLATE`，重新生成。
+- 改配色、版式、交互、页脚：改 `src/build.py` 里的 `CSS` / `APP_JS` / `TEMPLATE`，重新生成。
+- 换二维码：改 `src/qrcode_card.py` 里的 `URL` 后 `python qrcode_card.py`。
 
 ## 说明
 
 本测试仅供娱乐与自我探索，不构成心理、医学或任何形式的诊断。
 所有作答只在浏览器内存中计算，不上传、不记录、不留痕。面向 20 岁以上成年人。
+
+以上信息仅供娱乐，切勿当真。
