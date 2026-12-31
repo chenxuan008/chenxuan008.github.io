@@ -23,8 +23,8 @@ jobs:
       - name: 拉取音乐官网（index.html + i18n.js + i18n-langs.js）
         run: |
           mkdir -p music
-          curl -fsSL "https://aka.doubaocdn.com/s/fgdKI4jZct" -o music/index.html
-          curl -fsSL "https://aka.doubaocdn.com/s/Vd1JiLcPAk" -o music/i18n.js
+          curl -fsSL "https://aka.doubaocdn.com/s/50tPhDK3yD" -o music/index.html
+          curl -fsSL "https://aka.doubaocdn.com/s/rVKNPo7Lys" -o music/i18n.js
           curl -fsSL "https://aka.doubaocdn.com/s/3ZOoy0jSFu" -o music/i18n-langs.js
           ls -l music
       - name: 提交
@@ -32,5 +32,5 @@ jobs:
           git config user.name "qianchen-deploy"
           git config user.email "deploy@users.noreply.github.com"
           git add music/index.html music/i18n.js music/i18n-langs.js
-          git diff --cached --quiet || git commit -m "music: 移动端价目排版 + 文案空格修正 + 电脑顶栏自适应"
+          git diff --cached --quiet || git commit -m "music: 播放器改为本地片段优先 + 版权说明与多平台入口"
           git push || true
