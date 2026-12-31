@@ -57,12 +57,12 @@ img{max-width:100%;display:block}
 .lang-btn svg{width:14px;height:14px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .lang-btn .tc{display:none;font-size:11.4px;font-weight:700;letter-spacing:.6px}
 .lang-btn:hover{color:#fff;background:var(--acc-soft);border-color:var(--acc-line)}
-.lang-menu{position:absolute;right:0;top:44px;width:min(88vw,332px);padding:8px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(7,12,16,.98);box-shadow:0 26px 54px -26px #000;display:none;z-index:70;max-height:min(72vh,430px);overflow:auto;overscroll-behavior:contain}
+.lang-menu{position:absolute;right:0;top:44px;width:min(92vw,420px);padding:8px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(7,12,16,.98);box-shadow:0 26px 54px -26px #000;display:none;z-index:70;max-height:min(72vh,430px);overflow:auto;overscroll-behavior:contain}
 .lang-menu::-webkit-scrollbar{width:6px}
 .lang-menu::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:99px}
 .lang-menu.open{display:block}
 .lg-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.lang-menu button{text-align:left;padding:8px 10px;border-radius:9px;border:0;background:transparent;color:#cfdfe6;font-family:inherit;font-size:12.6px;cursor:pointer;transition:.18s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang-menu button{text-align:left;padding:8px 10px;border-radius:9px;border:0;background:transparent;color:#cfdfe6;font-family:inherit;font-size:12.4px;cursor:pointer;transition:.18s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lang-menu button:hover{background:rgba(255,255,255,.08);color:#fff}
 .lang-menu button.on{background:rgba(46,230,200,.14);color:#8ff7e3;font-weight:600}
 .gh-nav{display:none}
@@ -327,6 +327,9 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
 @media(max-width:900px){
   .stats{grid-template-columns:1fr 1fr}
   .tiers,.monthly,.flow,.guide,.faq,.works,.songs,.art-grid,.contacts{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .brand>span{display:none}
 }
 @media(max-width:640px){
   .wrap{padding:0 16px}
