@@ -1,0 +1,35 @@
+name: sync-music
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-music.yml'
+      - 'music/.sync'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-music
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 拉取音乐官网（index.html + i18n.js）
+        run: |
+          mkdir -p music
+          curl -fsSL "https://aka.doubaocdn.com/s/N44M678dFQ" -o music/index.html
+          curl -fsSL "https://aka.doubaocdn.com/s/53UKDDDamR" -o music/i18n.js
+          ls -l music
+      - name: 提交
+        run: |
+          git config user.name "qianchen-deploy"
+          git config user.email "deploy@users.noreply.github.com"
+          git add music/index.html music/i18n.js
+          git diff --cached --quiet || git commit -m "music: 顶栏导航 + 多语言（默认英文，可切换简/繁/粤/英）"
+          git push || true
