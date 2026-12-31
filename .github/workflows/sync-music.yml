@@ -23,15 +23,14 @@ jobs:
       - name: 拉取音乐官网（index.html + i18n.js + i18n-langs.js）
         run: |
           mkdir -p music
-          curl -fsSL "https://aka.doubaocdn.com/s/ccMlBUr3Ud" -o music/index.html
-          curl -fsSL "https://aka.doubaocdn.com/s/2uTnkUiYLP" -o music/i18n.js
-          curl -fsSL "https://aka.doubaocdn.com/s/MtDJ7KJ9rd" -o music/i18n-langs.js
+          curl -fsSL "https://aka.doubaocdn.com/s/NLmSRzUZZr" -o music/index.html
+          curl -fsSL "https://aka.doubaocdn.com/s/iLhqoXsMb1" -o music/i18n.js
+          curl -fsSL "https://aka.doubaocdn.com/s/3ZOoy0jSFu" -o music/i18n-langs.js
           ls -l music
-          head -c 120 music/i18n-langs.js; echo
       - name: 提交
         run: |
           git config user.name "qianchen-deploy"
           git config user.email "deploy@users.noreply.github.com"
           git add music/index.html music/i18n.js music/i18n-langs.js
-          git diff --cached --quiet || git commit -m "music: 20 语种切换（默认英文）+ 顶栏导航"
+          git diff --cached --quiet || git commit -m "music: 顶栏自适应（导航按实际宽度收进抽屉），兼容电脑/平板/手机"
           git push || true
