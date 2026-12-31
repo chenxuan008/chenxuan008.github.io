@@ -169,6 +169,12 @@ img{max-width:100%;display:block}
 .chip.plain{cursor:default}
 .chip.plain:hover{transform:none}
 .coop-note{margin:14px 0 0;font-size:11.6px;color:var(--dim2);line-height:1.85}
+/* 合作区内的作品播放入口 */
+.song-wrap{margin-top:22px;padding:22px 24px 20px;border-radius:20px;border:1px solid rgba(46,230,200,.2);background:radial-gradient(120% 100% at 100% 0%,rgba(46,230,200,.09),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012))}
+.song-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.song-head .t{font-size:12px;letter-spacing:1.6px;color:#7fddca;font-weight:500}
+.song-head .s{font-size:11px;color:var(--dim2);letter-spacing:1.2px}
+.song-wrap .songs{margin-bottom:0}
 
 /* 试听 */
 .works{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -325,6 +331,8 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
   .gh-card .txt small{font-size:10.6px}
   .gh-card .arr{height:29px;padding:0 10px;font-size:10.6px}
   .work,.gbox,.tier,.song{padding:20px 16px}
+  .song-wrap{padding:18px 16px 16px}
+  .song-head .t{font-size:11.4px;letter-spacing:1.2px}
   .tr .p{flex:0 0 62px;font-size:14px}
   details{padding:13px 15px}
   details summary{font-size:13.2px}
@@ -438,8 +446,8 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
       <a href="#about" data-rv><span class="n">01</span><span><b>关于工作室</b><small>只做声音后期，不租棚、不卖课；先审干声再谈价格。</small></span></a>
       <a href="#services" data-rv><span class="n">02</span><span><b>服务与价目</b><small>21 档套餐全表：按条 / 按组 / 按首 / 包月，逐档写清包含项。</small></span></a>
       <a href="#flow" data-rv><span class="n">03</span><span><b>处理流程</b><small>从提交干声到交付开票的六步，每一步都有状态可查。</small></span></a>
-      <a href="#coop" data-rv><span class="n">04</span><span><b>合作阵容</b><small>汪苏泷、周杰伦、林俊杰、陈楚生、h3r3、徐良、洛先生、阿YueYue 等；厂牌含网易云、腾讯音乐、讯飞音乐、华声时代、王者荣耀。</small></span></a>
-      <a href="#works" data-rv><span class="n">05</span><span><b>作品试听</b><small>《一笑倾城》《忽而今夏》《百战成诗 2025》三首混音成品可在线播放，另有分轨与贴唱试听入口。</small></span></a>
+      <a href="#coop" data-rv><span class="n">04</span><span><b>合作阵容 &amp; 作品</b><small>汪苏泷、周杰伦、林俊杰、陈楚生、h3r3、徐良、洛先生、阿YueYue 等；厂牌含网易云、腾讯音乐、讯飞音乐、华声时代、王者荣耀。《一笑倾城》《忽而今夏》《百战成诗 2025》可在线播放。</small></span></a>
+      <a href="#works" data-rv><span class="n">05</span><span><b>试听入口</b><small>分轨发行、贴唱发行两类案例的试听与提交入口。</small></span></a>
       <a href="#guide" data-rv><span class="n">06</span><span><b>录音指南</b><small>干声怎么录、什么情况会被打回，看这一节就够。</small></span></a>
       <a href="#faq" data-rv><span class="n">07</span><span><b>常见问题</b><small>干声要求、付款方式、制作周期、修改、发票、包月。</small></span></a>
       <a href="#contact" data-rv><span class="n">08</span><span><b>联系方式</b><small>微信、抖音、邮箱，报价与售后都走同一条线。</small></span></a>
@@ -555,7 +563,7 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
       <div class="fs" data-rv><div class="num">01</div><b>选择服务项目</b><span>在价目表里勾选需要的项目，可多选，系统自动合并计算金额；不确定就只选一项，审核后再补。</span></div>
       <div class="fs" data-rv><div class="num">02</div><b>提交干声与信息</b><span>上传干声（不限大小与次数，可多选或分多次传），填写昵称、手机号、微信号，方便查单与联系。</span></div>
       <div class="fs" data-rv><div class="num">03</div><b>24 小时内审核</b><span>检查是否为真干声、有没有带效果或削波、有没有混入伴奏；不合格会写明原因并打回。</span></div>
-      <div class="fs" data-rv><div class="num">04</div><b>审核通过再付款</b><span>付款后上传付款截图，系统生成订单号；凭订单号或手机号即可查单，不必两个都填。</span></div>
+      <div class="fs" data-rv><div class="num">04</div><span><b>审核通过再付款</b>付款后上传付款截图，系统生成订单号；凭订单号或手机号即可查单，不必两个都填。</span></div>
       <div class="fs" data-rv><div class="num">05</div><b>制作与试听</b><span>成品上传后自动在前端展示，干声与成品可分开试听、分开下载；修改意见在查单页提交。</span></div>
       <div class="fs" data-rv><div class="num">06</div><b>交付与开票</b><span>试听与修改不代表已交付，后台标记完成后才算结单；付款凭证审核后进入开票流程。</span></div>
     </div>
@@ -620,7 +628,37 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
         <span class="chip plain"><i></i>华声时代</span>
       </div>
     </div>
-    <p class="coop-note" data-rv>以上为作品与技术协作层面的合作说明，用于介绍工作室的协作范围，不代表艺人代言或商业背书。</p>
+    <p class="coop-note" data-rv>这里只列出部分合作艺人与厂牌，其他合作过的艺人及厂牌就不一一列举了。以上为作品与技术协作层面的合作说明，用于介绍工作室的协作范围，不代表艺人代言或商业背书。</p>
+
+    <div class="song-wrap" data-rv>
+      <div class="song-head">
+        <span class="t">混音作品 · 点歌名可在线播放</span>
+        <span class="s">QQ 音乐</span>
+      </div>
+      <div class="songs">
+        <div class="song">
+          <span class="tag">MIX / QQ 音乐</span>
+          <h3><a href="https://i.y.qq.com/v8/playsong.html?songid=108172834&amp;source=qq" target="_blank" rel="noopener noreferrer">一笑倾城</a></h3>
+          <div class="by">汪苏泷 ·《微微一笑很倾城》电视剧歌曲</div>
+          <div class="note">前尘混音成品。点歌名或按钮，在 QQ 音乐在线播放。</div>
+          <a class="play" href="https://i.y.qq.com/v8/playsong.html?songid=108172834&amp;source=qq" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>在线播放</span></a>
+        </div>
+        <div class="song">
+          <span class="tag">MIX / QQ 音乐</span>
+          <h3><a href="https://i.y.qq.com/v8/playsong.html?songmid=0035rPQr2p62CG" target="_blank" rel="noopener noreferrer">忽而今夏</a></h3>
+          <div class="by">汪苏泷 ·《忽而今夏》电视剧主题曲</div>
+          <div class="note">前尘混音成品。点歌名或按钮，在 QQ 音乐在线播放。</div>
+          <a class="play" href="https://i.y.qq.com/v8/playsong.html?songmid=0035rPQr2p62CG" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>在线播放</span></a>
+        </div>
+        <div class="song">
+          <span class="tag">MIX / 现场混音 · 十周年纪念版</span>
+          <h3><a href="https://i.y.qq.com/v8/playsong.html?songmid=000oUcGA2ADRVo" target="_blank" rel="noopener noreferrer">百战成诗 2025</a></h3>
+          <div class="by">王者荣耀 123 英雄群像献礼歌 · 十周年纪念版</div>
+          <div class="note">前尘现场混音作品。另有 <a href="https://i.y.qq.com/v8/playsong.html?songmid=001IU43842iugi" target="_blank" rel="noopener noreferrer">原版献礼歌</a> 可在 QQ 音乐收听。</div>
+          <a class="play" href="https://i.y.qq.com/v8/playsong.html?songmid=000oUcGA2ADRVo" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>在线播放</span></a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -631,33 +669,9 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
       <div>
         <span class="idx">05 / LISTENING</span>
         <h2>作品试听</h2>
-        <p>上面三首是工作室的混音成品，点歌名即可在 QQ 音乐在线播放；下面是分轨与贴唱两类作品的试听入口。</p>
+        <p>三首混音成品的歌名与在线播放入口已放在上一节「合作艺人 &amp; 厂牌」下方；这里是分轨与贴唱两类案例的试听入口。</p>
       </div>
       <div class="side">试听 · 案例</div>
-    </div>
-
-    <div class="songs">
-      <div class="song" data-rv>
-        <span class="tag">MIX / QQ 音乐</span>
-        <h3><a href="https://i.y.qq.com/v8/playsong.html?songid=108172834&amp;source=qq" target="_blank" rel="noopener noreferrer">一笑倾城</a></h3>
-        <div class="by">汪苏泷 ·《微微一笑很倾城》电视剧歌曲</div>
-        <div class="note">前尘混音成品。点歌名或按钮，在 QQ 音乐在线播放。</div>
-        <a class="play" href="https://i.y.qq.com/v8/playsong.html?songid=108172834&amp;source=qq" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>在线播放</span></a>
-      </div>
-      <div class="song" data-rv>
-        <span class="tag">MIX / QQ 音乐</span>
-        <h3><a href="https://i.y.qq.com/v8/playsong.html?songmid=0035rPQr2p62CG" target="_blank" rel="noopener noreferrer">忽而今夏</a></h3>
-        <div class="by">汪苏泷 ·《忽而今夏》电视剧主题曲</div>
-        <div class="note">前尘混音成品。点歌名或按钮，在 QQ 音乐在线播放。</div>
-        <a class="play" href="https://i.y.qq.com/v8/playsong.html?songmid=0035rPQr2p62CG" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>在线播放</span></a>
-      </div>
-      <div class="song" data-rv>
-        <span class="tag">MIX / 现场混音</span>
-        <h3><a href="https://i.y.qq.com/v8/playsong.html?songmid=001IU43842iugi" target="_blank" rel="noopener noreferrer">百战成诗 2025</a></h3>
-        <div class="by">王者荣耀 123 英雄群像献礼歌</div>
-        <div class="note">前尘现场混音作品。另有 <a href="https://y.qq.com/n/ryqq/songDetail/000oUcGA2ADRVo" target="_blank" rel="noopener noreferrer">十周年纪念版</a> 可在 QQ 音乐收听。</div>
-        <a class="play" href="https://i.y.qq.com/v8/playsong.html?songmid=001IU43842iugi" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>在线播放</span></a>
-      </div>
     </div>
 
     <div class="works">
