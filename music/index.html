@@ -31,7 +31,7 @@ img{max-width:100%;display:block}
 .hdr{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);background:rgba(5,7,11,.74);border-bottom:1px solid rgba(255,255,255,.06)}
 .hdr-in{max-width:var(--max);margin:0 auto;padding:13px 24px;display:flex;align-items:center;gap:16px}
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
-.brand .logo{width:38px;height:38px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:16px;letter-spacing:.5px;color:#04120f;background:linear-gradient(150deg,#7bf5df,#2ee6c8 58%,#0fb59b);box-shadow:0 10px 26px -14px rgba(46,230,200,.9)}
+.brand .logo{flex:0 0 auto;height:36px;padding:0 13px;border-radius:11px;display:inline-flex;align-items:center;white-space:nowrap;font-family:var(--serif);font-weight:900;font-size:12.6px;letter-spacing:.7px;color:#04120f;background:linear-gradient(150deg,#7bf5df,#2ee6c8 58%,#0fb59b);box-shadow:0 10px 26px -14px rgba(46,230,200,.9)}
 .brand b{display:block;font-size:14.5px;font-weight:700;letter-spacing:.4px;white-space:nowrap}
 .brand small{display:block;font-size:10.5px;color:var(--dim2);letter-spacing:1.6px;text-transform:uppercase;margin-top:1px}
 .nav{margin-left:auto;display:flex;align-items:center;gap:2px}
@@ -42,7 +42,7 @@ img{max-width:100%;display:block}
 .gh-ico{width:34px;height:34px;display:grid;place-items:center;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.045);color:#cfe3ea;transition:.22s}
 .gh-ico svg{width:17px;height:17px;fill:currentColor}
 .gh-ico:hover{color:#fff;background:var(--acc-soft);border-color:var(--acc-line);transform:translateY(-1px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;font-size:13.5px;font-weight:700;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .24s,background .22s,color .22s,border-color .22s}
+.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;gap:8px;height:40px;padding:0 18px;border-radius:999px;font-size:13.5px;font-weight:700;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .24s,background .22s,color .22s,border-color .22s}
 .btn-p{background:linear-gradient(140deg,#7bf5df,#2ee6c8 60%,#14c4a8);color:#04120f;box-shadow:0 16px 34px -18px rgba(46,230,200,.85)}
 .btn-p:hover{transform:translateY(-2px);box-shadow:0 22px 40px -18px rgba(46,230,200,.95)}
 .btn-g{border-color:rgba(255,255,255,.18);color:#dfeef3;background:rgba(255,255,255,.04)}
@@ -77,8 +77,8 @@ img{max-width:100%;display:block}
 .vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.055) 0 1px,transparent 1px 7px);mask-image:radial-gradient(circle,transparent 17%,#000 18% 98%,transparent 100%)}
 .vinyl::after{content:"";position:absolute;inset:-18%;border-radius:50%;z-index:-1;background:conic-gradient(from 210deg,rgba(46,230,200,.30),transparent 32%,rgba(227,184,120,.22) 58%,transparent 78%,rgba(46,230,200,.3));filter:blur(26px);opacity:.75}
 .label{position:absolute;inset:0;margin:auto;width:46%;height:46%;border-radius:50%;display:grid;place-items:center;text-align:center;background:linear-gradient(150deg,#0f2a29,#0a1a1d 60%,#0b1417);border:1px solid rgba(46,230,200,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 40px -6px rgba(46,230,200,.32)}
-.label b{font-family:var(--serif);font-size:clamp(22px,3.2vw,30px);letter-spacing:3px;color:#eafaf6;display:block;line-height:1.2}
-.label small{display:block;font-size:8.5px;letter-spacing:2.4px;color:#79d8c7;margin-top:5px}
+.label b{font-family:var(--serif);font-size:clamp(11.5px,1.9vw,15.5px);letter-spacing:1.1px;color:#eafaf6;display:block;line-height:1.35;white-space:nowrap}
+.label small{display:block;font-size:6.8px;letter-spacing:1.2px;color:#79d8c7;margin-top:4px;white-space:nowrap}
 .eq{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:4px;height:56px;z-index:2}
 .eq i{display:block;width:4px;border-radius:2px;height:22%;background:linear-gradient(180deg,#8ff7e3,#2ee6c8 55%,rgba(46,230,200,.12));animation:eq 1.5s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
 .eq i:nth-child(3n){animation-duration:1.1s}
@@ -319,9 +319,10 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
   .hero-cta .btn{flex:1 1 100%}
   .sec{padding:46px 0}
   section[id],footer[id]{scroll-margin-top:62px}
-  .brand b{font-size:13.4px}
+  .brand b{font-size:12.4px}
+  .hdr-act .btn{white-space:nowrap;height:36px;padding:0 14px;font-size:12.6px}
   .brand small{display:none}
-  .brand .logo{width:34px;height:34px;font-size:15px;border-radius:10px}
+  .brand .logo{height:31px;padding:0 9px;font-size:11px;letter-spacing:.4px;border-radius:9px}
   .flow{grid-template-columns:1fr}
   .labels,.more-art{padding:18px 16px;gap:12px}
   .chip{height:42px;padding:0 15px;font-size:12.4px}
@@ -348,6 +349,7 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
 @media(max-width:420px){
   .hdr-act .gh-ico{display:none}
   .hdr-act .btn{height:34px;padding:0 12px;font-size:12px}
+  .brand b{display:none}
   .stats{grid-template-columns:1fr}
   .wrap{padding:0 14px}
   .sec-h h2{font-size:22px}
@@ -360,10 +362,10 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
 <header class="hdr">
   <div class="hdr-in">
     <a class="brand" href="#top">
-      <span class="logo">前尘</span>
+      <span class="logo">前尘音频工作室</span>
       <span>
-        <b>前尘音频工作室</b>
-        <small>Qianchen Audio Studio</small>
+        <b>混音 · 母带 · 修音</b>
+        <small>QIANCHEN AUDIO STUDIO</small>
       </span>
     </a>
     <nav class="nav" id="nav">
@@ -411,8 +413,8 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
       <div class="vinyl">
         <div class="label">
           <div>
-            <b>前尘</b>
-            <small>QIANCHEN AUDIO</small>
+            <b>前尘音频工作室</b>
+            <small>QIANCHEN AUDIO STUDIO</small>
           </div>
         </div>
       </div>
@@ -818,7 +820,7 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
     <div class="cta" data-rv>
       <div>
         <span class="eyebrow" style="margin-bottom:14px">09 / START</span>
-        <h2>现在，把干声交给前尘</h2>
+        <h2>现在，把干声交给前尘音频工作室</h2>
         <p>选套餐、上传干声，24 小时内审核并给出处理方案；成品、进度、发票与售后都在同一个订单里。</p>
         <div class="btns">
           <a class="btn btn-p" href="https://chenxuan008.github.io/">进入混音下单页 ↗</a>
