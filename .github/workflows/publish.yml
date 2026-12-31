@@ -26,10 +26,13 @@ jobs:
           mkdir -p qianchen-audio
           cp index.html qianchen-audio/index.html
           ls -l index.html qianchen-audio/index.html
+      - name: 注入音乐官网入口（幂等）
+        run: python3 .github/scripts/inject_music_link.py index.html qianchen-audio/index.html
       - name: 提交
         run: |
           git config user.name "qianchen-deploy"
           git config user.email "deploy@users.noreply.github.com"
+          git config core.quotepath false
           git add index.html qianchen-audio/index.html
-          git diff --cached --quiet || git commit -m "sync: 同步最新下单页（根 + /qianchen-audio/）"
+          git diff --cached --quiet || git commit -m "sync: 同步最新下单页（根 + /qianchen-audio/）+ 音乐官网入口"
           git push || true
