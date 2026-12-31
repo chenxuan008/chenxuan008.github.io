@@ -26,3 +26,5 @@ GitHub Pages 用户站点，承载「前尘音频工作室」的音乐官网与�
 - 两页 → GitHub：页头 GitHub 图标、页脚 GitHub 项目卡片
 
 最近更新：2026-12-31 · 音乐官网支持 20 语种切换（默认英文，顶栏地球按钮）。
+
+> 发布说明：`music/` 目录由 `.github/workflows/sync-music.yml` 从 CDN 短链拉取后提交；改语种词典后需要重拉 index.html / i18n.js / i18n-langs.js 三件套。
