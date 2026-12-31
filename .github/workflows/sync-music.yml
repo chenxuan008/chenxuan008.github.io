@@ -23,9 +23,9 @@ jobs:
       - name: 拉取音乐官网（index.html + i18n.js + i18n-langs.js）
         run: |
           mkdir -p music
-          curl -fsSL "https://aka.doubaocdn.com/s/c86MzCUxUk" -o music/index.html
-          curl -fsSL "https://aka.doubaocdn.com/s/kpqDOo15pE" -o music/i18n.js
-          curl -fsSL "https://aka.doubaocdn.com/s/dOQYCLUil5" -o music/i18n-langs.js
+          curl -fsSL "https://aka.doubaocdn.com/s/tLx0mlKnKv" -o music/index.html
+          curl -fsSL "https://aka.doubaocdn.com/s/2uTnkUiYLP" -o music/i18n.js
+          curl -fsSL "https://aka.doubaocdn.com/s/MtDJ7KJ9rd" -o music/i18n-langs.js
           ls -l music
           head -c 120 music/i18n-langs.js; echo
       - name: 提交
