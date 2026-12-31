@@ -20,16 +20,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: 拉取音乐官网（index.html + i18n.js）
+      - name: 拉取音乐官网（index.html + i18n.js + i18n-langs.js）
         run: |
           mkdir -p music
-          curl -fsSL "https://aka.doubaocdn.com/s/N44M678dFQ" -o music/index.html
-          curl -fsSL "https://aka.doubaocdn.com/s/53UKDDDamR" -o music/i18n.js
+          curl -fsSL "https://aka.doubaocdn.com/s/TX9IY7SUuj" -o music/index.html
+          curl -fsSL "https://aka.doubaocdn.com/s/iLhqoXsMb1" -o music/i18n.js
+          curl -fsSL "https://aka.doubaocdn.com/s/3ZOoy0jSFu" -o music/i18n-langs.js
           ls -l music
+          head -c 120 music/i18n-langs.js; echo
       - name: 提交
         run: |
           git config user.name "qianchen-deploy"
           git config user.email "deploy@users.noreply.github.com"
-          git add music/index.html music/i18n.js
-          git diff --cached --quiet || git commit -m "music: 顶栏导航 + 多语言（默认英文，可切换简/繁/粤/英）"
+          git add music/index.html music/i18n.js music/i18n-langs.js
+          git diff --cached --quiet || git commit -m "music: 20 语种切换（默认英文）+ 顶栏导航"
           git push || true
