@@ -10,9 +10,11 @@ MARK = "qc-music-entry"
 BLOCK = (
     "<!-- qc-music-entry -->\n"
     '<a class="qc-music-entry" href="https://chenxuan008.github.io/music/" target="_blank" rel="noopener noreferrer"\n'
-    '   style="display:flex;align-items:center;justify-content:center;gap:7px;margin:16px auto 0;max-width:420px;'
-    "height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(46,230,200,.42);"
-    "background:rgba(46,230,200,.12);color:#63efd8;font-size:12.5px;font-weight:700;text-decoration:none\">\n"
+    '   style="display:flex;align-items:center;justify-content:center;gap:8px;margin:18px auto 0;max-width:420px;'
+    "height:44px;padding:0 18px;border-radius:999px;"
+    "background:linear-gradient(140deg,#7bf5df,#2ee6c8 60%,#14c4a8);color:#04120f;"
+    "font-size:13px;font-weight:800;letter-spacing:.3px;text-decoration:none;"
+    'box-shadow:0 14px 30px -18px rgba(46,230,200,.85)">\n'
     "  🎧 前尘音频工作室 · 音乐官网 ↗\n"
     "</a>"
 )
