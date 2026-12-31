@@ -216,6 +216,12 @@ img{max-width:100%;display:block}
 .pp{margin:0 0 16px;padding:12px 14px;border-radius:14px;border:1px solid rgba(46,230,200,.3);background:rgba(6,14,17,.82)}
 .pp-frame{position:relative;width:100%;max-width:430px;height:58px;border-radius:10px;overflow:hidden;background:#fff}
 .pp-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#fff}
+.pp-audio{display:block;width:100%;margin:0 0 10px;border-radius:12px}
+.pp-audio[hidden],.pp-frame[hidden],#ppFrame[hidden]{display:none}
+.pp-note{margin:12px 0 0;font-size:12.4px;line-height:1.8;color:#9db2be;border-left:2px solid rgba(227,184,120,.55);padding:2px 0 2px 11px}
+.pp-alts{display:flex;flex-wrap:wrap;gap:8px;margin:11px 0 0}
+.pp-alts a{font-size:12.2px;color:#8ff7e3;text-decoration:none;border:1px solid rgba(46,230,200,.3);background:rgba(46,230,200,.08);border-radius:999px;padding:6px 12px;transition:.2s}
+.pp-alts a:hover{background:rgba(46,230,200,.16);color:#fff}
 .pp-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:10.6px;color:var(--dim2);letter-spacing:.2px}
 .pp-bar a{color:#8ff0dd;border-bottom:1px dotted rgba(143,240,221,.45);font-size:10.6px;white-space:nowrap}
 .pp-alt{margin-top:2px;font-size:10.8px;color:var(--dim2);line-height:1.7}
@@ -695,33 +701,40 @@ html.navmin .lang-btn .tc{display:inline}
     <div class="song-wrap" data-rv>
       <div class="song-head">
         <span class="t">混音作品 · 点歌名可在线播放</span>
-        <span class="s">QQ 音乐</span>
+        <span class="s">QQ 音乐 / 网易云 · 会员曲目</span>
       </div>
       <div class="pp" id="pp" hidden>
         <div class="pp-frame"><iframe id="ppFrame" title="QQ 音乐播放器" allow="autoplay; encrypted-media" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <audio id="ppAudio" class="pp-audio" preload="none" controls hidden></audio>
         <div class="pp-bar"><span id="ppNow">选择一个作品开始试听</span><a id="ppOut" href="https://y.qq.com/" target="_blank" rel="noopener noreferrer">在 QQ 音乐打开 ↗</a></div>
+      </div>
+      <p class="pp-note">这些曲目在音乐平台上属于会员曲目，版权方要求付费畅听，所以播放器里可能只提示「需付费」。这里的入口只是跳转试听，能否完整播放取决于平台会员状态；想免费听混音片段，可以直接联系我发你。</p>
+      <div class="pp-alts">
+        <a id="ppNe" href="#" target="_blank" rel="noopener noreferrer">网易云音乐 ↗</a>
+        <a id="ppKg" href="#" target="_blank" rel="noopener noreferrer">酷狗音乐 ↗</a>
+        <a id="ppKw" href="#" target="_blank" rel="noopener noreferrer">酷我音乐 ↗</a>
       </div>
       <div class="songs">
         <div class="song">
           <span class="tag">MIX / QQ 音乐</span>
-          <h3><a class="song-open" href="https://i.y.qq.com/v8/playsong.html?songid=108172834&amp;source=qq" data-sid="108172834" data-title="一笑倾城">一笑倾城</a></h3>
+          <h3><a class="song-open" href="https://i.y.qq.com/v8/playsong.html?songid=108172834&amp;source=qq" data-ext="https://i.y.qq.com/v8/playsong.html?songid=108172834&amp;source=qq" data-sid="108172834" data-title="一笑倾城" data-slug="yixiaoqingcheng">一笑倾城</a></h3>
           <div class="by">汪苏泷 ·《微微一笑很倾城》电视剧歌曲</div>
           <div class="note">点歌名或「播放」，在上方播放器里直接试听。</div>
-          <button class="play song-open" type="button" data-sid="108172834" data-title="一笑倾城"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>播放</span></button>
+          <button class="play song-open" type="button" data-sid="108172834" data-title="一笑倾城" data-slug="yixiaoqingcheng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>播放</span></button>
         </div>
         <div class="song">
           <span class="tag">MIX / QQ 音乐</span>
-          <h3><a class="song-open" href="https://i.y.qq.com/v8/playsong.html?songmid=0035rPQr2p62CG" data-sid="213722048" data-title="忽而今夏">忽而今夏</a></h3>
+          <h3><a class="song-open" href="https://i.y.qq.com/v8/playsong.html?songmid=0035rPQr2p62CG" data-ext="https://i.y.qq.com/v8/playsong.html?songmid=0035rPQr2p62CG" data-sid="213722048" data-title="忽而今夏" data-slug="huerjinxia">忽而今夏</a></h3>
           <div class="by">汪苏泷 ·《忽而今夏》电视剧主题曲</div>
           <div class="note">点歌名或「播放」，在上方播放器里直接试听。</div>
-          <button class="play song-open" type="button" data-sid="213722048" data-title="忽而今夏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>播放</span></button>
+          <button class="play song-open" type="button" data-sid="213722048" data-title="忽而今夏" data-slug="huerjinxia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>播放</span></button>
         </div>
         <div class="song">
           <span class="tag">MIX / 现场混音 · 十周年纪念版</span>
-          <h3><a class="song-open" href="https://i.y.qq.com/v8/playsong.html?songmid=000oUcGA2ADRVo" data-sid="618791437" data-title="百战成诗 2025">百战成诗 2025</a></h3>
+          <h3><a class="song-open" href="https://i.y.qq.com/v8/playsong.html?songmid=000oUcGA2ADRVo" data-ext="https://i.y.qq.com/v8/playsong.html?songmid=000oUcGA2ADRVo" data-sid="618791437" data-title="百战成诗 2025" data-slug="baizhanchengshi2025">百战成诗 2025</a></h3>
           <div class="by">王者荣耀 123 英雄群像献礼歌 · 十周年纪念版</div>
           <div class="note">十周年纪念版，现场混音。点歌名在上方播放器试听。</div>
-          <button class="play song-open" type="button" data-sid="618791437" data-title="百战成诗 2025"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>播放</span></button>
+          <button class="play song-open" type="button" data-sid="618791437" data-title="百战成诗 2025" data-slug="baizhanchengshi2025"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>播放</span></button>
           <div class="pp-alt">原版：<a href="https://i.y.qq.com/v8/playsong.html?songmid=001IU43842iugi" target="_blank" rel="noopener noreferrer">百战成诗2025（原版献礼歌）↗</a></div>
         </div>
       </div>
@@ -1016,18 +1029,65 @@ html.navmin .lang-btn .tc{display:inline}
 
   var pp=document.getElementById('pp'), ppFrame=document.getElementById('ppFrame'),
       ppNow=document.getElementById('ppNow'), ppOut=document.getElementById('ppOut');
-  function loadSong(el){
-    var sid=el.getAttribute('data-sid'), title=el.getAttribute('data-title')||'';
-    var ext=el.getAttribute('data-ext')||el.getAttribute('href')||'https://y.qq.com/';
-    if(!pp||!ppFrame) return;
+  var ppAudio=document.getElementById('ppAudio'),
+      ppNe=document.getElementById('ppNe'), ppKg=document.getElementById('ppKg'), ppKw=document.getElementById('ppKw');
+  function showFrame(sid,title,ext){
+    if(!ppFrame) return;
+    ppFrame.hidden=false;
+    if(ppAudio) ppAudio.hidden=true;
     var src='https://i.y.qq.com/n2/m/outchain/player/index.html?songid='+encodeURIComponent(sid);
     if(ppFrame.getAttribute('data-sid')!==sid){
       ppFrame.setAttribute('data-sid',sid);
       ppFrame.src=src;
-      var T=window.qcT||function(x){return x;}; ppNow.textContent=T('正在试听：')+title+T('（点播放器里的播放键开始）');
-      ppOut.href=ext;
     }
+    var T=window.qcT||function(x){return x;}; ppNow.textContent=T('正在试听：')+title+T('（平台会员曲目，若提示付费，请用下方入口）');
+    if(ext) ppOut.href=ext;
+  }
+  var __aCache={};
+  function probeAudio(url,cb){
+    if(Object.prototype.hasOwnProperty.call(__aCache,url)){ cb(__aCache[url]); return; }
+    var done=false;
+    function fin(ok){ if(done) return; done=true; __aCache[url]=ok; cb(ok); }
+    try{
+      fetch(url,{method:'HEAD',cache:'no-store'}).then(function(r){ fin(!!r&&r.ok); }).catch(function(){ fin(false); });
+    }catch(e){ fin(false); }
+    setTimeout(function(){ fin(false); },1500);
+  }
+  if(ppAudio){
+    ppAudio.addEventListener('error',function(){
+      showFrame(ppAudio.getAttribute('data-sid')||'', ppAudio.getAttribute('data-title')||'', ppAudio.getAttribute('data-ext')||'https://y.qq.com/');
+    });
+  }
+  function loadSong(el){
+    var sid=el.getAttribute('data-sid'), title=el.getAttribute('data-title')||'';
+    var ext=el.getAttribute('data-ext')||el.getAttribute('href')||'https://y.qq.com/';
+    var slug=el.getAttribute('data-slug')||'';
+    if(!pp) return;
+    var enc=encodeURIComponent(title);
+    if(ppNe) ppNe.href='https://music.163.com/#/search/m/?s='+enc+'&type=1';
+    if(ppKg) ppKg.href='https://www.kugou.com/yy/html/search.html#searchType=song&searchKeyWord='+enc;
+    if(ppKw) ppKw.href='https://www.kuwo.cn/search/list?key='+enc;
+    ppOut.href=ext;
     pp.hidden=false;
+    if(ppAudio && slug){
+      var head='audio/'+slug+'.mp3';
+      probeAudio(head,function(ok){
+        if(!ok){ showFrame(sid,title,ext); return; }
+        ppAudio.setAttribute('data-sid',sid);
+        ppAudio.setAttribute('data-title',title);
+        ppAudio.setAttribute('data-ext',ext);
+        if(ppAudio.getAttribute('data-slug')!==slug){
+          ppAudio.setAttribute('data-slug',slug);
+          ppAudio.src=head;
+        }
+        ppAudio.hidden=false;
+        if(ppFrame) ppFrame.hidden=true;
+        var T=window.qcT||function(x){return x;}; ppNow.textContent=T('正在试听：')+title;
+        try{ var pr=ppAudio.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){}
+      });
+    }else{
+      showFrame(sid,title,ext);
+    }
     document.querySelectorAll('#coop .song').forEach(function(c){ c.classList.remove('open'); });
     var card=el.closest('.song'); if(card) card.classList.add('open');
     if(pp.scrollIntoView) pp.scrollIntoView({behavior:'smooth',block:'center'});
