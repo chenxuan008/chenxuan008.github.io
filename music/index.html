@@ -49,11 +49,27 @@ img{max-width:100%;display:block}
 .btn-g:hover{border-color:var(--acc-line);background:var(--acc-soft);transform:translateY(-2px)}
 .burger{display:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#dfeef3}
 .burger span{display:block;width:16px;height:1.6px;background:currentColor;margin:3.4px auto;transition:.2s}
+.brand{flex:0 0 auto}
+.brand>span{min-width:0;max-width:240px;overflow:hidden}
+.brand b,.brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.langsel{position:relative}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.045);color:#cfe3ea;font-family:inherit;font-size:12.4px;font-weight:600;letter-spacing:.2px;cursor:pointer;transition:.22s;white-space:nowrap}
+.lang-btn svg{width:14px;height:14px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lang-btn .tc{display:none;font-size:11.4px;font-weight:700;letter-spacing:.6px}
+.lang-btn:hover{color:#fff;background:var(--acc-soft);border-color:var(--acc-line)}
+.lang-menu{position:absolute;right:0;top:44px;min-width:154px;padding:7px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(7,12,16,.98);box-shadow:0 26px 54px -26px #000;display:none;flex-direction:column;gap:2px;z-index:70}
+.lang-menu.open{display:flex}
+.lang-menu button{text-align:left;padding:9px 12px;border-radius:9px;border:0;background:transparent;color:#cfdfe6;font-family:inherit;font-size:13px;cursor:pointer;transition:.18s}
+.lang-menu button:hover{background:rgba(255,255,255,.08);color:#fff}
+.lang-menu button.on{background:rgba(46,230,200,.14);color:#8ff7e3;font-weight:600}
+.gh-nav{display:none}
 @media(max-width:980px){
   .nav{position:fixed;left:0;right:0;top:64px;margin:0;padding:12px 20px 18px;flex-direction:column;align-items:stretch;gap:2px;background:rgba(6,9,14,.98);border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.24s;max-height:calc(100vh - 70px);overflow:auto}
   .nav.open{transform:none;opacity:1;pointer-events:auto}
   .nav a{padding:11px 12px;font-size:14px;border-radius:10px}
   .burger{display:block;margin-left:auto}
+  .gh-nav{display:block;color:#8ff7e3}
+  .nav{background:#080d12;z-index:66;box-shadow:0 28px 44px -24px #000}
 }
 
 /* HERO */
@@ -322,6 +338,8 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
   .brand b{font-size:12.4px}
   .hdr-act .btn{white-space:nowrap;height:36px;padding:0 14px;font-size:12.6px}
   .brand small{display:none}
+  .lang-btn{height:32px;padding:0 10px;font-size:11.8px;gap:5px}
+  .lang-menu{top:40px}
   .brand .logo{height:31px;padding:0 9px;font-size:11px;letter-spacing:.4px;border-radius:9px}
   .flow{grid-template-columns:1fr}
   .labels,.more-art{padding:18px 16px;gap:12px}
@@ -347,6 +365,10 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
   .toast{bottom:22px;font-size:11.8px}
 }
 @media(max-width:420px){
+  .lang-btn{padding:0 9px;justify-content:center}
+  .lang-btn .t{display:none}
+  .lang-btn .tc{display:inline}
+  .lang-menu{top:38px}
   .hdr-act .gh-ico{display:none}
   .hdr-act .btn{height:34px;padding:0 12px;font-size:12px}
   .brand b{display:none}
@@ -377,11 +399,25 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
       <a href="#guide">录音指南</a>
       <a href="#faq">常见问题</a>
       <a href="#contact">联系方式</a>
+      <a class="gh-nav" href="https://github.com/chenxuan008/chenxuan008.github.io/tree/main/music" target="_blank" rel="noopener noreferrer">GitHub 项目 ↗</a>
     </nav>
     <div class="hdr-act">
       <a class="gh-ico" href="https://github.com/chenxuan008/chenxuan008.github.io/tree/main/music" target="_blank" rel="noopener noreferrer" title="GitHub 项目仓库" aria-label="GitHub 项目仓库">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.4-3.88-1.4-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.75.4-1.27.73-1.56-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5z"/></svg>
       </a>
+      <div class="langsel">
+        <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-label="选择语言">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 2.6 15.2 0 18M12 3c-2.6 2.4-2.6 15.2 0 18"/></svg>
+          <span class="t" id="langNow">English</span>
+          <span class="tc" id="langNowS">EN</span>
+        </button>
+        <div class="lang-menu" id="langMenu">
+          <button type="button" data-lang="en">English</button>
+          <button type="button" data-lang="sc">简体中文</button>
+          <button type="button" data-lang="hant">繁體中文</button>
+          <button type="button" data-lang="yue">粵語</button>
+        </div>
+      </div>
       <a class="btn btn-p" href="https://chenxuan008.github.io/">立即下单</a>
       <button class="burger" id="burger" aria-label="展开菜单"><span></span><span></span><span></span></button>
     </div>
@@ -904,8 +940,8 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
     btn.addEventListener('click',function(){
       var txt=btn.getAttribute('data-copy')||'';
       var ok=function(){
-        btn.classList.add('done'); var o=btn.textContent; btn.textContent='已复制';
-        showToast('已复制：'+txt);
+        btn.classList.add('done'); var o=btn.textContent; btn.textContent=(window.qcT||function(x){return x;})('已复制');
+        showToast((window.qcT||function(x){return x;})('已复制：')+txt);
         setTimeout(function(){ btn.classList.remove('done'); btn.textContent=o; },1600);
       };
       if(navigator.clipboard && navigator.clipboard.writeText){
@@ -921,7 +957,7 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
   });
 
   var links=[].slice.call(document.querySelectorAll('.nav a'));
-  var secs=links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  var secs=links.filter(function(a){ return (a.getAttribute('href')||'').charAt(0)==='#'; }).map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
   if('IntersectionObserver' in window && secs.length){
     var io2=new IntersectionObserver(function(entries){
       entries.forEach(function(en){
@@ -943,14 +979,14 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
     if(ppFrame.getAttribute('data-sid')!==sid){
       ppFrame.setAttribute('data-sid',sid);
       ppFrame.src=src;
-      ppNow.textContent='正在试听：'+title+'（点播放器里的播放键开始）';
+      var T=window.qcT||function(x){return x;}; ppNow.textContent=T('正在试听：')+title+T('（点播放器里的播放键开始）');
       ppOut.href=ext;
     }
     pp.hidden=false;
     document.querySelectorAll('#coop .song').forEach(function(c){ c.classList.remove('open'); });
     var card=el.closest('.song'); if(card) card.classList.add('open');
     if(pp.scrollIntoView) pp.scrollIntoView({behavior:'smooth',block:'center'});
-    showToast('已载入：'+title);
+    showToast(T('已载入：')+title);
   }
   document.querySelectorAll('.song-open').forEach(function(el){
     el.addEventListener('click',function(e){
@@ -966,6 +1002,63 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
       fab.classList.toggle('show', window.scrollY>700);
     },{passive:true});
   }
+})();
+</script>
+<script src="i18n.js"></script>
+<script>
+(function(){
+  var D=window.QC_I18N||{};
+  var NAMES={sc:'简体中文',hant:'繁體中文',yue:'粵語',en:'English'};
+  var SHORT={sc:'简',hant:'繁',yue:'粵',en:'EN'};
+  var nodes=[];
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);
+  var n;
+  while((n=w.nextNode())){
+    var pn=n.parentNode&&n.parentNode.nodeName;
+    if(pn==='SCRIPT'||pn==='STYLE') continue;
+    if(n.nodeValue && n.nodeValue.trim()) nodes.push(n);
+  }
+  nodes.forEach(function(x){ x.__src=x.nodeValue; });
+  var cur='en';
+  window.qcT=function(zh){ var d=D[cur]; return (d&&d[zh])||zh; };
+  function apply(code){
+    cur=code;
+    var d=D[code]||null;
+    nodes.forEach(function(x){
+      var raw=x.__src, key=raw.trim(), v=null;
+      if(d && Object.prototype.hasOwnProperty.call(d,key)) v=d[key];
+      if(v===null||v===undefined){
+        if(x.nodeValue!==raw) x.nodeValue=raw;
+        return;
+      }
+      var lead=(raw.match(/^\s*/)||[''])[0], tail=(raw.match(/\s*$/)||[''])[0];
+      x.nodeValue=lead+v+tail;
+    });
+    var tt=d&&d.__title__;
+    document.title=tt||'前尘音频工作室 · 混音 / 母带 / 修音';
+    document.documentElement.lang = code==='en'?'en':(code==='sc'?'zh-CN':(code==='hant'?'zh-Hant':'zh-yue'));
+    var bs=document.querySelectorAll('.lang-menu button');
+    for(var i=0;i<bs.length;i++) bs[i].classList.toggle('on', bs[i].getAttribute('data-lang')===code);
+    var ln=document.getElementById('langNow');
+    if(ln) ln.textContent=NAMES[code]||'English';
+    var ls=document.getElementById('langNowS');
+    if(ls) ls.textContent=SHORT[code]||'EN';
+    try{ localStorage.setItem('qc_lang',code); }catch(e){}
+  }
+  var menu=document.getElementById('langMenu'), btn=document.getElementById('langBtn');
+  if(btn) btn.addEventListener('click',function(e){ e.stopPropagation(); menu.classList.toggle('open'); });
+  if(menu) menu.addEventListener('click',function(e){
+    var b=e.target.closest('button');
+    if(!b) return;
+    apply(b.getAttribute('data-lang'));
+    menu.classList.remove('open');
+  });
+  document.addEventListener('click',function(e){
+    if(menu && !e.target.closest('.langsel')) menu.classList.remove('open');
+  });
+  var saved='en';
+  try{ saved=localStorage.getItem('qc_lang')||'en'; }catch(e){}
+  apply(saved);
 })();
 </script>
 </body>
