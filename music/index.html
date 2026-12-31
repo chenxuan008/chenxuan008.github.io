@@ -400,6 +400,10 @@ html.navmin .lang-btn .tc{display:inline}
   .hdr-act .btn{height:34px;padding:0 11px;font-size:12px}
   .brand>span:not(.logo){display:none}
   .brand .logo{font-size:12.4px;padding:7px 11px}
+  .tr{gap:9px}
+  .tr .p{flex:0 0 56px;font-size:13.4px;line-height:1.35}
+  .tr .p i{display:block;font-size:9.6px;letter-spacing:0;opacity:.66;font-style:normal}
+  .tr .tx{font-size:12.4px;line-height:1.55}
   .wrap{padding:0 16px}
 }
 </style>
@@ -1086,15 +1090,23 @@ html.navmin .lang-btn .tc{display:inline}
   function doApply(code){
     cur=code;
     var d=dictOf(code)||null;
+    var vals=[], ix;
     nodes.forEach(function(x){
       var raw=x.__src, key=raw.trim(), v=null;
       if(d && Object.prototype.hasOwnProperty.call(d,key)) v=d[key];
       if((v===null||v===undefined) && code!=='sc' && D.en && Object.prototype.hasOwnProperty.call(D.en,key)) v=D.en[key];
-      if(v===null||v===undefined){
+      vals.push(v===null||v===undefined?null:v);
+    });
+    for(ix=0;ix<vals.length-1;ix++){
+      if(vals[ix]&&vals[ix+1]&&/([A-Za-z0-9]|[:,;])$/.test(vals[ix])&&/^[A-Za-z0-9]/.test(vals[ix+1])) vals[ix]+=' ';
+    }
+    nodes.forEach(function(x,n){
+      var raw=x.__src, v=vals[n], lead, tail;
+      if(v===null){
         if(x.nodeValue!==raw) x.nodeValue=raw;
         return;
       }
-      var lead=(raw.match(/^\s*/)||[''])[0], tail=(raw.match(/\s*$/)||[''])[0];
+      lead=(raw.match(/^\s*/)||[''])[0]; tail=(raw.match(/\s*$/)||[''])[0];
       x.nodeValue=lead+v+tail;
     });
     var tt=d&&d.__title__;
