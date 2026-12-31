@@ -20,9 +20,26 @@ jobs:
       - uses: actions/checkout@v4
       - name: 拉取下单页
         run: |
+          set -uo pipefail
           SRC=$(grep -vE '^\s*$' site.url | head -1)
           echo "source: $SRC"
-          curl -fsSL "$SRC" -o index.html
+          ok=0
+          for i in 1 2 3 4 5 6; do
+            echo "== 尝试 $i =="
+            if curl -fsSL --connect-timeout 25 --max-time 300 \
+                 --retry 3 --retry-all-errors --retry-delay 4 \
+                 "$SRC?v=$i$(date +%s)" -o index.html; then
+              SZ=$(wc -c < index.html)
+              echo "下载字节数: $SZ"
+              if [ "$SZ" -gt 200000 ]; then ok=1; break; fi
+            fi
+            echo "本次失败，5 秒后重试"
+            sleep 5
+          done
+          if [ "$ok" != "1" ]; then
+            echo "::error::下单页下载失败，已放弃本次发布（仓库现有 index.html 保持不变）"
+            exit 1
+          fi
           mkdir -p qianchen-audio
           cp index.html qianchen-audio/index.html
           ls -l index.html qianchen-audio/index.html
