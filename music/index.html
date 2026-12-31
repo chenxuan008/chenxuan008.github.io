@@ -52,21 +52,20 @@ img{max-width:100%;display:block}
 .brand{flex:0 0 auto}
 .brand>span{min-width:0;max-width:240px;overflow:hidden}
 .brand b,.brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero h1{white-space:pre-line}
+.hero h1 em{word-break:keep-all}
 .langsel{position:relative}
 .lang-btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.045);color:#cfe3ea;font-family:inherit;font-size:12.4px;font-weight:600;letter-spacing:.2px;cursor:pointer;transition:.22s;white-space:nowrap}
 .lang-btn svg{width:14px;height:14px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .lang-btn .tc{display:none;font-size:11.4px;font-weight:700;letter-spacing:.6px}
 .lang-btn:hover{color:#fff;background:var(--acc-soft);border-color:var(--acc-line)}
-.lang-menu{position:absolute;right:0;top:44px;width:min(92vw,420px);padding:8px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(7,12,16,.98);box-shadow:0 26px 54px -26px #000;display:none;z-index:70;max-height:min(72vh,430px);overflow:auto;overscroll-behavior:contain}
-.lang-menu::-webkit-scrollbar{width:6px}
-.lang-menu::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:99px}
-.lang-menu.open{display:block}
-.lg-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.lang-menu button{text-align:left;padding:8px 10px;border-radius:9px;border:0;background:transparent;color:#cfdfe6;font-family:inherit;font-size:12.4px;cursor:pointer;transition:.18s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang-menu{position:absolute;right:0;top:44px;min-width:154px;padding:7px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(7,12,16,.98);box-shadow:0 26px 54px -26px #000;display:none;flex-direction:column;gap:2px;z-index:70;max-height:min(70vh,430px);overflow-y:auto;min-width:186px;scrollbar-width:thin}
+.lang-menu.open{display:flex}
+.lang-menu button{text-align:left;padding:9px 12px;border-radius:9px;border:0;background:transparent;color:#cfdfe6;font-family:inherit;font-size:13px;cursor:pointer;transition:.18s}
 .lang-menu button:hover{background:rgba(255,255,255,.08);color:#fff}
 .lang-menu button.on{background:rgba(46,230,200,.14);color:#8ff7e3;font-weight:600}
 .gh-nav{display:none}
-@media(max-width:980px){
+@media(max-width:1300px){
   .nav{position:fixed;left:0;right:0;top:64px;margin:0;padding:12px 20px 18px;flex-direction:column;align-items:stretch;gap:2px;background:rgba(6,9,14,.98);border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.24s;max-height:calc(100vh - 70px);overflow:auto}
   .nav.open{transform:none;opacity:1;pointer-events:auto}
   .nav a{padding:11px 12px;font-size:14px;border-radius:10px}
@@ -328,9 +327,6 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
   .stats{grid-template-columns:1fr 1fr}
   .tiers,.monthly,.flow,.guide,.faq,.works,.songs,.art-grid,.contacts{grid-template-columns:1fr}
 }
-@media(max-width:560px){
-  .brand>span{display:none}
-}
 @media(max-width:640px){
   .wrap{padding:0 16px}
   .hdr{padding-top:env(safe-area-inset-top)}
@@ -383,6 +379,29 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
   .sec-h h2{font-size:22px}
   .song h3{font-size:16.4px}
 }
+html.navtight .nav{gap:0}
+html.navtight .nav a{font-size:12.4px;padding:0 7px}
+html.navmin .nav{position:fixed;left:0;right:0;top:64px;margin:0;padding:12px 20px 18px;flex-direction:column;align-items:stretch;gap:2px;background:#080d12;border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.24s;max-height:calc(100vh - 70px);overflow:auto;z-index:66;box-shadow:0 28px 44px -24px #000}
+html.navmin .nav.open{transform:none;opacity:1;pointer-events:auto}
+html.navmin .nav a{padding:11px 12px;font-size:14px;border-radius:10px}
+html.navmin .burger{display:block;margin-left:auto}
+html.navmin .gh-nav{display:block;color:#8ff7e3}
+html.navmin .lang-btn .t{display:none}
+html.navmin .lang-btn .tc{display:inline}
+@media(max-width:1500px){.lang-btn .t{display:inline-block;max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media(max-width:1300px){.lang-btn .t{display:none}.lang-btn .tc{display:inline}}
+@media(max-width:560px){
+  .hdr-in{gap:8px;padding:0 12px}
+  .hdr-act{gap:6px}
+  .hdr-act .gh-ico{display:none}
+  .lang-btn{padding:0 9px;justify-content:center;gap:5px}
+  .lang-btn .t{display:none}
+  .lang-btn .tc{display:inline}
+  .hdr-act .btn{height:34px;padding:0 11px;font-size:12px}
+  .brand>span:not(.logo){display:none}
+  .brand .logo{font-size:12.4px;padding:7px 11px}
+  .wrap{padding:0 16px}
+}
 </style>
 </head>
 <body>
@@ -418,28 +437,26 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
           <span class="tc" id="langNowS">EN</span>
         </button>
         <div class="lang-menu" id="langMenu">
-          <div class="lg-grid">
-            <button type="button" data-lang="en">English</button>
-            <button type="button" data-lang="sc">简体中文</button>
-            <button type="button" data-lang="hant">繁體中文</button>
-            <button type="button" data-lang="yue">粵語</button>
-            <button type="button" data-lang="ja">日本語</button>
-            <button type="button" data-lang="ko">한국어</button>
-            <button type="button" data-lang="th">ไทย</button>
-            <button type="button" data-lang="vi">Tiếng Việt</button>
-            <button type="button" data-lang="id">Bahasa Indonesia</button>
-            <button type="button" data-lang="ms">Bahasa Melayu</button>
-            <button type="button" data-lang="fil">Filipino</button>
-            <button type="button" data-lang="es">Español</button>
-            <button type="button" data-lang="fr">Français</button>
-            <button type="button" data-lang="it">Italiano</button>
-            <button type="button" data-lang="de">Deutsch</button>
-            <button type="button" data-lang="pt">Português</button>
-            <button type="button" data-lang="nl">Nederlands</button>
-            <button type="button" data-lang="ru">Русский</button>
-            <button type="button" data-lang="pl">Polski</button>
-            <button type="button" data-lang="sv">Svenska</button>
-          </div>
+          <button type="button" data-lang="en">English</button>
+          <button type="button" data-lang="sc">简体中文</button>
+          <button type="button" data-lang="hant">繁體中文</button>
+          <button type="button" data-lang="yue">粵語</button>
+          <button type="button" data-lang="ja">日本語</button>
+          <button type="button" data-lang="ko">한국어</button>
+          <button type="button" data-lang="ms">Bahasa Melayu</button>
+          <button type="button" data-lang="id">Bahasa Indonesia</button>
+          <button type="button" data-lang="fil">Filipino</button>
+          <button type="button" data-lang="th">ไทย</button>
+          <button type="button" data-lang="vi">Tiếng Việt</button>
+          <button type="button" data-lang="es">Español</button>
+          <button type="button" data-lang="fr">Français</button>
+          <button type="button" data-lang="it">Italiano</button>
+          <button type="button" data-lang="de">Deutsch</button>
+          <button type="button" data-lang="pt">Português</button>
+          <button type="button" data-lang="nl">Nederlands</button>
+          <button type="button" data-lang="ru">Русский</button>
+          <button type="button" data-lang="pl">Polski</button>
+          <button type="button" data-lang="sv">Svenska</button>
         </div>
       </div>
       <a class="btn btn-p" href="https://chenxuan008.github.io/">立即下单</a>
@@ -1029,27 +1046,11 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
 })();
 </script>
 <script src="i18n.js"></script>
-<script src="i18n-langs.js"></script>
 <script>
 (function(){
-  var BASE=window.QC_I18N||{}, LANG=window.QC_I18N_LANG||{};
-  var NAMES={sc:'简体中文',hant:'繁體中文',yue:'粵語',en:'English',
-    ms:'Bahasa Melayu',ja:'日本語',ko:'한국어',es:'Español',fr:'Français',it:'Italiano',de:'Deutsch',
-    ru:'Русский',nl:'Nederlands',pt:'Português',pl:'Polski',sv:'Svenska',th:'ไทย',vi:'Tiếng Việt',
-    id:'Bahasa Indonesia',fil:'Filipino'};
-  var SHORT={sc:'简',hant:'繁',yue:'粵',en:'EN',ms:'MS',ja:'JA',ko:'KO',es:'ES',fr:'FR',it:'IT',de:'DE',
-    ru:'RU',nl:'NL',pt:'PT',pl:'PL',sv:'SV',th:'TH',vi:'VI',id:'ID',fil:'PH'};
-  var HTMLLANG={en:'en',sc:'zh-CN',hant:'zh-Hant',yue:'zh-yue',ms:'ms',ja:'ja',ko:'ko',es:'es',fr:'fr',
-    it:'it',de:'de',ru:'ru',nl:'nl',pt:'pt',pl:'pl',sv:'sv',th:'th',vi:'vi',id:'id',fil:'fil'};
-  function dict(code){ return BASE[code]||LANG[code]||null; }
-  var EN=BASE['en']||{};
-  // 取译文：目标语言 → 英文基线 → 原文（保证任何语种都不会出现中文残留）
-  function tr(code,key){
-    var d=dict(code);
-    if(d && Object.prototype.hasOwnProperty.call(d,key) && d[key]!==undefined) return d[key];
-    if(code!=='sc' && code!=='hant' && code!=='yue' && EN && Object.prototype.hasOwnProperty.call(EN,key)) return EN[key];
-    return undefined;
-  }
+  var D=window.QC_I18N||{};
+  var NAMES={en:'English',sc:'简体中文',hant:'繁體中文',yue:'粵語',ja:'日本語',ko:'한국어',ms:'Bahasa Melayu',id:'Bahasa Indonesia',fil:'Filipino',th:'ไทย',vi:'Tiếng Việt',es:'Español',fr:'Français',it:'Italiano',de:'Deutsch',pt:'Português',nl:'Nederlands',ru:'Русский',pl:'Polski',sv:'Svenska'};
+  var SHORT={sc:'简',hant:'繁',yue:'粵',en:'EN',ja:'JA',ko:'KO',ms:'MS',id:'ID',fil:'FIL',th:'TH',vi:'VI',es:'ES',fr:'FR',it:'IT',de:'DE',pt:'PT',nl:'NL',ru:'RU',pl:'PL',sv:'SV'};
   var nodes=[];
   var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);
   var n;
@@ -1060,14 +1061,35 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
   }
   nodes.forEach(function(x){ x.__src=x.nodeValue; });
   var cur='en';
-  window.qcT=function(zh){ var d=dict(cur); return (d&&d[zh])||zh; };
+  function dictOf(code){
+    if(D[code]) return D[code];
+    var L=window.QC_I18N_LANG||{};
+    if(L[code]) return L[code];
+    return null;
+  }
+  function ensure(code,cb){
+    if(dictOf(code)||window.QC_I18N_LANG) return cb();
+    var el=document.getElementById('i18nLangs');
+    if(el){ el.addEventListener('load',function(){ cb(); }); el.addEventListener('error',function(){ cb(); }); return; }
+    var s=document.createElement('script');
+    s.id='i18nLangs'; s.src='i18n-langs.js'; s.async=true;
+    s.onload=function(){ cb(); };
+    s.onerror=function(){ cb(); };
+    document.head.appendChild(s);
+  }
+  window.qcT=function(zh){ var d=dictOf(cur); var v=d&&d[zh]; if(!v&&cur!=='sc'&&D.en) v=D.en[zh]; return v||zh; };
   function apply(code){
-    if(!NAMES[code]) code='en';
+    if(!dictOf(code)){ ensure(code,function(){ doApply(code); if(window.qcFitHeader) setTimeout(window.qcFitHeader,40); }); return; }
+    doApply(code);
+    if(window.qcFitHeader) setTimeout(window.qcFitHeader,40);
+  }
+  function doApply(code){
     cur=code;
-    var d=dict(code);
+    var d=dictOf(code)||null;
     nodes.forEach(function(x){
-      var raw=x.__src, key=raw.trim();
-      var v=tr(code,key);
+      var raw=x.__src, key=raw.trim(), v=null;
+      if(d && Object.prototype.hasOwnProperty.call(d,key)) v=d[key];
+      if((v===null||v===undefined) && code!=='sc' && D.en && Object.prototype.hasOwnProperty.call(D.en,key)) v=D.en[key];
       if(v===null||v===undefined){
         if(x.nodeValue!==raw) x.nodeValue=raw;
         return;
@@ -1075,9 +1097,9 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
       var lead=(raw.match(/^\s*/)||[''])[0], tail=(raw.match(/\s*$/)||[''])[0];
       x.nodeValue=lead+v+tail;
     });
-    var tt=tr(code,'__title__')||((dict(code)||{})['__title__']);
+    var tt=d&&d.__title__;
     document.title=tt||'前尘音频工作室 · 混音 / 母带 / 修音';
-    document.documentElement.lang = HTMLLANG[code]||code;
+    document.documentElement.lang = code==='en'?'en':(code==='sc'?'zh-CN':(code==='hant'?'zh-Hant':'zh-yue'));
     var bs=document.querySelectorAll('.lang-menu button');
     for(var i=0;i<bs.length;i++) bs[i].classList.toggle('on', bs[i].getAttribute('data-lang')===code);
     var ln=document.getElementById('langNow');
@@ -1097,9 +1119,33 @@ details p{margin:11px 0 2px;font-size:12.5px;color:var(--dim);line-height:1.88;p
   document.addEventListener('click',function(e){
     if(menu && !e.target.closest('.langsel')) menu.classList.remove('open');
   });
+  function fitsHeader(hdr){
+    var r=hdr.getBoundingClientRect(), kids=hdr.children, maxRight=0, i, b;
+    for(i=0;i<kids.length;i++){
+      b=kids[i].getBoundingClientRect();
+      if(b.width>0 && b.right>maxRight) maxRight=b.right;
+    }
+    return maxRight<=window.innerWidth-4;
+  }
+  function fitHeader(){
+    var hdr=document.querySelector('.hdr-in');
+    if(!hdr) return;
+    var root=document.documentElement;
+    root.classList.remove('navtight','navmin');
+    if(fitsHeader(hdr)) return;
+    root.classList.add('navtight');
+    if(fitsHeader(hdr)) return;
+    root.classList.add('navmin');
+  }
+  window.qcFitHeader=fitHeader;
+  var rt=null;
+  window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(fitHeader,120); });
   var saved='en';
   try{ saved=localStorage.getItem('qc_lang')||'en'; }catch(e){}
   apply(saved);
+  fitHeader();
+  setTimeout(fitHeader,60);
+  window.addEventListener('load',fitHeader);
 })();
 </script>
 </body>
