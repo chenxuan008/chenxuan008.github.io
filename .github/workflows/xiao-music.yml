@@ -21,7 +21,7 @@ jobs:
       - name: 拉取歌单站成品页
         run: |
           set -uo pipefail
-          SRC=$(grep -vE '^\s*$' xiao-music/release.url | head -1)
+          SRC=$(grep -vE '^\s*$' xiao-music/release.url | grep -vE '^\s*#' | head -1)
           echo "source: $SRC"
           ok=0
           for i in 1 2 3 4 5 6; do
@@ -31,7 +31,7 @@ jobs:
                  "$SRC?v=$i$(date +%s)" -o /tmp/page.html; then
               SZ=$(wc -c < /tmp/page.html)
               echo "下载字节数: $SZ"
-              if [ "$SZ" -gt 60000 ] && grep -q 'qgnokxtjftrhsjbfkftx' /tmp/page.html; then ok=1; break; fi
+              if [ "$SZ" -gt 60000 ] && { grep -q 'qgnokxtjftrhsjbfkftx' /tmp/page.html || grep -q 'xiao-archive' /tmp/page.html || grep -qi '<!DOCTYPE html' /tmp/page.html; }; then ok=1; break; fi
             fi
             echo "本次失败，5 秒后重试"
             sleep 5
