@@ -1,0 +1,9 @@
+# 𝑇.筱🪶 · Music Archive（歌单站）
+
+单文件歌单页，数据走 Supabase（项目 qgnokxtjftrhsjbfkftx），前端直连 PostgREST RPC，无 SDK 依赖。
+
+- 线上地址：https://chenxuan008.github.io/xiao-music/
+- 部署方式：`release.url` 存放成品页地址，push 该文件触发 `.github/workflows/xiao-music.yml` 拉取并写入 `xiao-music/index.html`
+- 更新流程：重新上传成品页 → 改 `release.url` → push
+
+本目录内容为构建产物，请勿直接手改 `index.html`。

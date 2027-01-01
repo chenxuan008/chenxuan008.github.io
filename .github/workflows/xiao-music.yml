@@ -1,0 +1,53 @@
+name: xiao-music
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'xiao-music/release.url'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xiao-music
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 拉取歌单站成品页
+        run: |
+          set -uo pipefail
+          SRC=$(grep -vE '^\s*$' xiao-music/release.url | head -1)
+          echo "source: $SRC"
+          ok=0
+          for i in 1 2 3 4 5 6; do
+            echo "== 尝试 $i =="
+            if curl -fsSL --connect-timeout 25 --max-time 300 \
+                 --retry 3 --retry-all-errors --retry-delay 4 \
+                 "$SRC?v=$i$(date +%s)" -o /tmp/page.html; then
+              SZ=$(wc -c < /tmp/page.html)
+              echo "下载字节数: $SZ"
+              if [ "$SZ" -gt 60000 ] && grep -q 'qgnokxtjftrhsjbfkftx' /tmp/page.html; then ok=1; break; fi
+            fi
+            echo "本次失败，5 秒后重试"
+            sleep 5
+          done
+          if [ "$ok" != "1" ]; then
+            echo "::error::歌单站下载失败，已放弃本次发布（仓库现有 index.html 保持不变）"
+            exit 1
+          fi
+          mkdir -p xiao-music
+          mv /tmp/page.html xiao-music/index.html
+          ls -l xiao-music/index.html
+      - name: 提交
+        run: |
+          git config user.name "xiao-music-deploy"
+          git config user.email "deploy@users.noreply.github.com"
+          git config core.quotepath false
+          git add xiao-music/index.html
+          git diff --cached --quiet || git commit -m "deploy: 更新歌单站页面"
+          git push || true
