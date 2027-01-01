@@ -20,7 +20,7 @@
     }
   ],
   "mirrors": [
-    "https://cdn.jsdelivr.net/gh/chenxuan008/chenxuan008.github.io@main/pc-doctor/update.json",
-    "https://aka.doubaocdn.com/s/XCRzkx5Udh"
+    "https://aka.doubaocdn.com/s/XCRzkx5Udh",
+    "https://cdn.jsdelivr.net/gh/chenxuan008/chenxuan008.github.io@main/pc-doctor/update.json"
   ]
 }
