@@ -1,0 +1,21 @@
+{
+  "version": "2.0",
+  "released": "2027-01-02",
+  "notes": [
+    "更新提示可点击：点「立即更新」窗口里显示进度条、百分比与实时速度",
+    "检测精度再提高：虚拟磁盘与 USB 误报已收敛，计划任务/驱动误报已过滤",
+    "报告新增显示器与外设、驱动与更新、安全加固、网络详情、蓝屏转储等区块"
+  ],
+  "files": [
+    {
+      "name": "diagnose_pc.ps1",
+      "url": "https://aka.doubaocdn.com/s/xGVSIeMEhL",
+      "sha256": "2628289171AA9ED44FE20AF75E8A94424ADF1CAAE0612BD11AC642FD70D68212"
+    },
+    {
+      "name": "report-template.html",
+      "url": "https://aka.doubaocdn.com/s/FYc4x7VCYh",
+      "sha256": "2E3FA502F6A47A5F2CB1C6ECAE9168DAA3390408BD32FCA4958BBFAAF588C819"
+    }
+  ]
+}
