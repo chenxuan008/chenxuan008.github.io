@@ -4,6 +4,7 @@
 
 - 线上地址：https://chenxuan008.github.io/xiao-music/
 - 部署方式：`release.url` 存放成品页地址，push 该文件触发 `.github/workflows/xiao-music.yml` 拉取并写入 `xiao-music/index.html`
-- 更新流程：重新上传成品页 → 改 `release.url` → push
+- 注意：工作流用 bot 身份提交，不会自动触发 Pages 重建，需再用真实账号推一次小提交
+- 更新流程：重新上传成品页 → 改 `release.url` → push → 真实账号推小提交
 
 本目录内容为构建产物，请勿直接手改 `index.html`。
