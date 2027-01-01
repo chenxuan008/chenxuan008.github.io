@@ -1,14 +1,17 @@
-# 𝑇.筱🪶 · Music Archive（歌单站）
+# T.筱 · 音乐收藏馆
 
-单文件歌单页，数据走 Supabase（项目 qgnokxtjftrhsjbfkftx），前端直连 PostgREST RPC，无 SDK 依赖。
+子目录项目页，线上地址：https://chenxuan008.github.io/xiao-music/
 
-- 线上地址：https://chenxuan008.github.io/xiao-music/
-- 部署方式：`release.url` 存放成品页地址，push 该文件触发 `.github/workflows/xiao-music.yml` 拉取并写入 `xiao-music/index.html`
-- 注意：工作流用 bot 身份提交，不会自动触发 Pages 重建，需再用真实账号推一次小提交
-- 更新流程：重新上传成品页 → 改 `release.url` → push → 真实账号推小提交
+## 更新流程
 
-本目录内容为构建产物，请勿直接手改 `index.html`。
+1. 本地改 src/ 四件套后用 node build.js 生成成品 HTML。
+2. 上传成品到 CDN，拿到短链。
+3. 把短链写进本目录 `release.url`。
+4. 工作流 `.github/workflows/xiao-music.yml` 会自动拉取短链内容写入 `index.html`。
+5. **注意**：bot 提交不会触发 Pages 重建，必须再用真实账号推一次小提交（例如本 README）。
 
-更新记录：
-- 2027-01-02 页脚定稿：GitHub 项目卡 + 版权 + 托管行（三点）
-- 2027-01-02 点赞/收藏增加提示语，18 语种全部跟随当前语言
+## 后台
+
+访问 `#admin`，口令见交付说明。
+
+最近更新：后台曲目列表支持单首删除与勾选批量删除（含全选、确认提示）。
