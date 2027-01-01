@@ -5,47 +5,42 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>前尘音频工作室 · 电脑故障检测工具 · 更新服务</title>
 <style>
-  :root{--bg:#050f0d;--card:#0d201b;--mint:#6fe0c6;--tx:#e8f6f2;--dim:#9fb8b1}
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 50% -10%,#0b2620,#050f0d 60%);color:var(--tx);font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif;display:flex;align-items:center;justify-content:center;padding:32px}
-  .box{max-width:720px;width:100%;background:var(--card);border:1px solid rgba(111,224,198,.18);border-radius:20px;padding:34px 30px}
-  .logo{display:flex;align-items:center;gap:14px;margin-bottom:18px}
-  .ring{width:52px;height:52px;border-radius:50%;border:2px solid var(--mint);position:relative}
-  .ring:after{content:"";position:absolute;inset:16px;border-radius:50%;background:var(--mint);opacity:.85}
-  h1{font-size:24px;margin:0;color:var(--mint)}
-  .sub{color:var(--dim);font-size:13px;letter-spacing:.14em;margin-top:4px}
-  p{line-height:1.85;color:#cfe4de;font-size:15px}
-  code{background:#102621;border:1px solid rgba(111,224,198,.2);border-radius:6px;padding:2px 6px;font-size:13px;color:var(--mint)}
-  a{color:var(--mint)}
-  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
-  .tag{font-size:12px;color:var(--mint);border:1px solid rgba(111,224,198,.35);border-radius:999px;padding:4px 12px}
-  .foot{margin-top:22px;padding-top:16px;border-top:1px solid rgba(111,224,198,.14);color:var(--dim);font-size:12px}
+:root{--bg:#050f0d;--card:#0b1a17;--mint:#6fe0c6;--txt:#dfeee9;--mut:#8aa8a1;--line:#173029}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 20% 0%,#0a2621 0%,var(--bg) 60%);color:var(--txt);font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;min-height:100vh;padding:48px 20px}
+.wrap{max-width:760px;margin:0 auto}
+.badge{display:inline-block;padding:4px 12px;border:1px solid var(--line);border-radius:999px;color:var(--mint);font-size:12px;letter-spacing:.12em}
+h1{font-size:26px;margin:18px 0 6px;font-weight:600}
+h1 small{display:block;color:var(--mut);font-size:13px;letter-spacing:.18em;font-weight:400;margin-top:6px}
+.card{background:linear-gradient(180deg,#0c1d19,#081512);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;margin-top:22px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+p{color:var(--mut);margin:12px 0}
+a{color:var(--mint);text-decoration:none;border-bottom:1px dashed rgba(111,224,198,.4)}
+code{background:#0a1a16;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--mint);font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;color:var(--mint);background:#0a1a16}
+.foot{color:var(--mut);font-size:12px;margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
 </style>
 </head>
 <body>
-  <div class="box">
-    <div class="logo">
-      <div class="ring"></div>
-      <div>
-        <h1>前尘音频工作室 · 电脑故障检测工具</h1>
-        <div class="sub">QIANCHEN AUDIO STUDIO · PC DOCTOR · UPDATE SERVICE</div>
-      </div>
-    </div>
+<div class="wrap">
+  <span class="badge">QIANCHEN AUDIO STUDIO</span>
+  <h1>电脑故障检测工具 · 更新服务<small>PC DOCTOR UPDATE ENDPOINT</small></h1>
+  <div class="card">
     <p>这里只放工具的自动更新清单，客户平时不用打开这个页面。</p>
     <p>客户双击解压目录里那个和文件夹同名的启动项时，工具会悄悄来这里查一次版本：比本机新就弹出更新窗口，点「立即更新」在窗口里直接看到下载进度，换好自动重开并继续检测。</p>
-    <p>当前更新清单：<a href="./update.json">update.json</a> ｜ 最新版本：<code id="v">2.0</code></p>
+    <p>当前更新清单：<a href="./update.json">update.json</a> ｜ 最新版本：<code id="v">2.1</code></p>
     <div class="tags">
       <span class="tag">只读检测</span>
       <span class="tag">SHA256 校验</span>
       <span class="tag">自动备份可回滚</span>
     </div>
-    <div class="foot">本工具由「前尘音频工作室」自研 · 全程只读，不修改任何系统设置</div>
+    <div class="foot">本工具由「前尘音频工作室」自研 · 前尘音频工作室 / QIANCHEN AUDIO STUDIO</div>
   </div>
-  <script>
-    fetch('./update.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      var el = document.getElementById('v');
-      if (d && d.version) { el.textContent = d.version + (d.released ? '（' + d.released + '）' : ''); }
-    }).catch(function () {});
-  </script>
+</div>
+<script>
+fetch('./update.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+  if(j&&j.version){document.getElementById('v').textContent=j.version}
+}).catch(function(){});
+</script>
 </body>
 </html>
